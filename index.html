@@ -270,17 +270,24 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .identity-waits .identity-question { opacity: 1; }
-  .identity-waits :is(.identity-person, .identity-result) { opacity: 0; }
-  .identity-reveals .identity-question { animation: identity-question-out 350ms ease-in-out 1100ms both; }
-  .identity-reveals .identity-person { animation: identity-person-in 570ms ease-out 1310ms both; }
-  .identity-reveals .identity-equals > span { animation: identity-line-draw 460ms cubic-bezier(.2,.65,.3,1) 1830ms both; transform-origin: left center; }
-  .identity-reveals .identity-equals > span + span { animation-delay: 1940ms; }
-  .identity-reveals .identity-name { animation: identity-wordmark-in 720ms cubic-bezier(.2,.65,.3,1) 2080ms both; }
+  .identity-waits :is(.identity-terms, .identity-result) { opacity: 0; }
+  .identity-reveals .identity-terms > span { animation: identity-term-in 450ms ease-out var(--identity-delay, 0ms) both; }
+  .identity-plus { --identity-delay: 460ms; }
+  .identity-garden { --identity-delay: 720ms; }
+  .identity-garden + .identity-plus { --identity-delay: 1180ms; }
+  .identity-answer { --identity-delay: 1420ms; }
+  .identity-reveals .identity-question { animation: identity-question-out 350ms ease-in-out 2510ms both; }
+  .identity-reveals .identity-person { animation: identity-term-in 570ms ease-out 2720ms both; }
+  .identity-reveals .identity-equals > span { animation: identity-line-draw 460ms cubic-bezier(.2,.65,.3,1) 3240ms both; transform-origin: left center; }
+  .identity-reveals .identity-equals > span + span { animation-delay: 3350ms; }
+  .identity-reveals .identity-name { animation: identity-wordmark-in 720ms cubic-bezier(.2,.65,.3,1) 3490ms both; }
+  @keyframes identity-term-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes identity-question-out { from { opacity: 1; } to { opacity: 0; } }
-  @keyframes identity-person-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes identity-line-draw { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
-  @keyframes identity-wordmark-in { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-9px); } to { opacity: 1; clip-path: inset(0); transform: translateX(0); } }
+  @keyframes identity-wordmark-in {
+    from { opacity: 0; clip-path: inset(-.25em 100% -.25em -.2em); transform: translateX(-9px); }
+    to { opacity: 1; clip-path: inset(-.25em -.2em -.25em -.2em); transform: translateX(0); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .identity-replay { display: none; } }
@@ -302,7 +309,7 @@
 <div class="hero-caption-meta" lang="en"><span>AMBER LIGHT / PROJECT 01</span><span>2026.12 · CONCEPT DESIGN / V02</span></div></figure>
 </div></section><div class="garden-manifesto" id="garden-identity"><div class="manifesto-inner">
 <div class="garden-identity" role="img" aria-label="畑＋庭＋人＝yohaku.">
-<span class="identity-terms" aria-hidden="true"><span>畑</span><span class="identity-plus">＋</span><span>庭</span><span class="identity-plus">＋</span><span class="identity-answer"><span class="identity-question">？</span><span class="identity-person">人</span></span></span>
+<span class="identity-terms" aria-hidden="true"><span class="identity-field">畑</span><span class="identity-plus">＋</span><span class="identity-garden">庭</span><span class="identity-plus">＋</span><span class="identity-answer"><span class="identity-question">？</span><span class="identity-person">人</span></span></span>
 <span class="identity-result" aria-hidden="true"><span class="identity-equals"><span></span><span></span></span><span class="identity-name" lang="en">yohaku<span>.</span></span></span>
 </div><button type="button" class="identity-replay" aria-label="畑＋庭＋人＝yohaku.のアニメーションをもう一度見る" hidden>もう一度見る</button></div></div><div class="plan-feature"><section class="topic diagram-page" id="p10" aria-labelledby="title-p10"><div class="heading"><div class="eyebrow">master plan</div><h2 id="title-p10"><em>yohaku.の全体図</em></h2><p class="lead">yohaku.を一周できる配置案です。約47.0m×15.53mの等面積の長方形に仮配置し、実際の境界に合わせて調整します。</p></div><div class="content"><div class="plan-media"><figure class="plan-aerial"><a href="./yohaku-garden-aerial.webp" target="_blank" rel="noopener" aria-label="yohaku.の俯瞰イメージを拡大">
 <img src="./yohaku-garden-aerial.webp" width="1408" height="1760" loading="lazy" decoding="async" alt="畑の間に整備する庭の俯瞰。左にカフェ、中央に芝生と回遊園路、右に駐車場がある。"></a>
