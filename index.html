@@ -155,8 +155,17 @@
   .topic .triplet b { font-size: 18px; }
   .future-link { margin: 16px 0 4px; }
   .future-link a { color: var(--green); font-weight: 650; }
-  .future-layout { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); align-items: start; gap: clamp(20px, 4vw, 50px); }
-  .future-outline { background: #f5f4eb; border: 1px solid var(--line); padding: clamp(10px, 2vw, 19px); }
+  .future-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: start; gap: clamp(22px, 5vw, 66px); }
+  .future-image-frame { position: relative; overflow: hidden; aspect-ratio: 1308 / 1540; background: var(--deep); }
+  .future-image-frame img { display: block; position: absolute; width: 107.65%; max-width: none; height: auto; top: -11.3%; left: -3.59%; }
+  .future-visual figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; color: var(--moss); font-size: 13px; margin-top: 7px; }
+  .future-visual figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); }
+  .future-boundary { margin-top: clamp(22px, 3vw, 34px); border-block: 1px solid var(--line); }
+  .future-boundary summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; cursor: pointer; font-size: 15px; font-weight: 650; list-style: none; }
+  .future-boundary summary::-webkit-details-marker { display: none; }
+  .future-boundary summary::after { content: '+'; font-size: 18px; font-weight: 400; }
+  .future-boundary[open] summary::after { content: '−'; }
+  .topic .future-outline { margin-bottom: 12px; background: #f5f4eb; border: 1px solid var(--line); padding: clamp(10px, 2vw, 19px); }
   .topic .future-outline svg { height: auto; width: min(100%, 400px); margin-inline: auto; }
   .future-outline figcaption { margin-top: 8px; color: var(--text); font-size: 13px; line-height: 1.6; }
   .future-map-legend { display: flex; flex-wrap: wrap; gap: 5px 16px; padding: 0; margin: 0; list-style: none; color: var(--text); font-size: 13px; line-height: 1.5; }
@@ -165,13 +174,15 @@
   .future-map-legend .key-current { background: #486e54; }
   .future-map-legend .key-future { background: #e2ebd9; border: 1px solid #7d9a76; }
   .future-map-legend .key-path { height: 0; border-top: 2px dashed #9a6d36; border-radius: 0; }
-  .future-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 0 0 21px; }
-  .future-areas div { border-top: 1px solid var(--line); padding: 8px 0 0; min-width: 0; }
+  .future-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0 0 clamp(20px, 3.4vw, 34px); }
+  .future-areas div { border-top: 1px solid #a6b3a1; padding: 12px 0 0; min-width: 0; }
   .future-areas dt { font-size: 13px; color: var(--moss); }
-  .future-areas dd { margin: 0; color: var(--deep); font-size: clamp(21px, 3.3vw, 36px); font-weight: 650; line-height: 1.45; white-space: nowrap; }
-  .future-use + .future-use { margin-top: 14px; }
-  .future-use h4 { margin: 0 0 3px; font-size: 17px; line-height: 1.6; }
-  .future-use p { color: var(--text); line-height: 1.8; }
+  .future-areas dd { margin: 5px 0 0; color: var(--deep); font: 500 clamp(29px, 4.4vw, 56px)/1.1 Georgia, serif; font-variant-numeric: lining-nums; white-space: nowrap; }
+  .future-areas dd small { margin-inline: .12em; font: 500 .42em/1 var(--serif); }
+  .future-use + .future-use { margin-top: 21px; }
+  .future-use h4 { margin: 0 0 4px; font: 500 clamp(21px, 2.5vw, 31px)/1.4 var(--serif); }
+  .future-use p { color: var(--text); line-height: 1.8; text-wrap: pretty; }
+  .future-uses .topic-note { margin-top: 12px; padding-top: 0; border: 0; }
   .topic :is(table,th) { font-size: 14px; line-height: 1.6; }
   .topic th,.topic td { padding: 10px; }
   .table-scroll { max-width: 100%; overflow-x: auto; }
@@ -266,7 +277,8 @@
   .topic > .heading, .hero { margin-block: 12px; }
   .topic { break-before: page; }
   .hero-picture svg { width: min(100%, 195mm); height: auto; }
-  .hero-film, .plan-aerial img, .night-gallery img { width: auto; height: auto; max-width: 100%; max-height: 100mm; }
+  .hero-film, .plan-aerial img, .night-gallery img, .future-visual img { width: auto; height: auto; max-width: 100%; max-height: 100mm; }
+  .future-visual a { display: none !important; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -340,9 +352,14 @@
 <section class="topic " id="p26" aria-labelledby="title-p26"><div class="heading"><div class="eyebrow">interactive model</div><h3 id="title-p26"><em>数字を動かし、</em>投資の上限を決める。</h3><p class="lead">ブラウザ版で前提を変更可能。PDFには初期値を表示。</p></div><div class="content"><div class="sim"><div class="sim-fields"><label>初期投資<span><input id="cap" type="number" min="0" max="10000" step="50" value="2650">万円</span></label><label>飲食注文数/日<span><input id="orders" type="number" min="0" max="300" step="1" value="45">件</span></label><label>営業日/月<span><input id="days" type="number" min="0" max="31" step="1" value="24">日</span></label><label>平均客単価<span><input id="price" type="number" min="0" max="10000" step="50" value="1050">円</span></label><label>飲食変動費率<span><input id="foodvar" type="number" min="0" max="100" step="1" value="34">%</span></label><label>その他収益/月<span><input id="other" type="number" min="0" max="1000" step="1" value="6">万円</span></label><label>年間協賛の月換算<span><input id="sp" type="number" min="0" max="1000" step="1" value="10">万円</span></label><label>固定費/月<span><input id="fixed" type="number" min="0" max="1000" step="1" value="65">万円</span></label><label>目標回収期間<span><input id="target" type="number" min="1" max="120" step="1" value="24">か月</span></label></div><div class="sim-results"><div><small>月間売上（協賛込）</small><strong id="sales">129.4万円</strong></div><div><small>月間簡易回収原資</small><strong id="profit">23.6万円</strong></div><div><small>単純回収期間</small><strong id="payback">112.1か月</strong></div><div><small>目標期間内の投資上限</small><strong id="limit">567.5万円</strong></div><div><small>目標達成に必要な飲食注文/日</small><strong id="required">98件</strong></div><button id="reset" type="button">初期値に戻す</button></div></div><div class="note">算式：飲食売上＝注文数×日数×単価÷10,000。回収原資＝飲食売上×(1−変動費率)＋その他×80%＋協賛×90%−固定費。基準固定費65万円の例：妹報酬25、補助人件費12、光熱通信6、維持・清掃5、保険・広告・経理7、地代3、更新積立7。税・借入・運転資金等除外。</div></div></section>
 <section class="topic " id="p27" aria-labelledby="title-p27"><div class="heading"><div class="eyebrow">growth roadmap</div><h3 id="title-p27"><em>小さく始め、</em>yohaku.を育てる。</h3><p class="lead">初期投資の回収を優先し、次の投資は検証結果で判断する。すべての整備は必要な許認可取得後。</p></div><div class="content"><div class="roadmap"><div><span class="eyebrow">00 / BEFORE BUILD</span><h4>調査・事前協議</h4><p>公図・測量、農業委員会、建築・道路・保健所、インフラ見積、近隣・家族合意。</p><div class="gate">GATE / 許可の見通し・資金・境界</div></div><div><span class="eyebrow">01 / PILOT</span><h4>小さく始めて実証する</h4><p>許可済みの範囲で仮設販売、緑・休憩席、遊びを最小整備。建屋は先送り。</p><div class="gate">GATE / 有料注文・再訪・駐車・安全</div></div><div><span class="eyebrow">02 / BUILD</span><h4>カフェと回遊園路を整備</h4><p>確定した資金で建屋・庭・駐車・電気水道を整備。協賛契約を確定。</p><div class="gate">GATE / 月次黒字・工事費・運営体制</div></div><div><span class="eyebrow">03 / GROW</span><h4>地域から世界へ</h4><p>季節の庭・商品・多言語・ワーケーション、地域事業者との共創。</p><div class="gate">GATE / 継続収益・来訪実績</div></div></div><p class="future-link"><a href="#future-garden">将来の拡張構想を見る</a></p><div class="note">実証目標案：8週以上、平日・休日・雨天を含む注文数/日・客単価・原価・滞在・駐車占有率、近隣苦情を計測。完成形投資は保守的な回収条件を満たすか再判断。</div></div></section><section class="topic future-garden" id="future-garden" aria-labelledby="future-garden-title">
 <div class="heading"><div class="eyebrow" lang="en">future plans</div><h3 id="future-garden-title"><em>これからの</em>yohaku.</h3>
-<p class="lead">まずは約730㎡から。yohaku.での過ごし方を確かめながら、将来は周辺の畑も含めた約2,292㎡へ広げる構想です。</p></div>
+<p class="lead">まずは約730㎡から。yohaku.での過ごし方を確かめながら、将来は周辺の畑へ園路を延ばし、庭を広げる構想です。</p></div>
 <div class="future-layout">
-<figure class="future-outline"><svg viewBox="0 0 330 430" role="img" aria-labelledby="future-map-title future-map-desc">
+<figure class="future-visual"><div class="future-image-frame"><img src="./yohaku-future-garden.webp" width="1408" height="1760" alt="将来のyohaku.の俯瞰イメージ。画像上部のカフェから芝生と焚き火を囲む広場を通り、園路が下部の小さな宿へ続く。" loading="lazy" decoding="async"></div>
+<figcaption><span>将来の拡張イメージ</span><a href="./yohaku-future-garden.webp" target="_blank" rel="noopener">画像を拡大</a></figcaption></figure>
+<div class="future-uses"><dl class="future-areas"><div><dt>初めに計画する区画</dt><dd><small>約</small>730<small>㎡</small></dd></div><div><dt>拡張後の検討範囲</dt><dd><small>約</small>2,292<small>㎡</small></dd></div></dl>
+<div class="future-use"><h4>yohaku.を広げる</h4><p>いまの計画範囲から園路を延ばし、散歩道と木陰で過ごせる場所を増やす構想です。</p></div>
+<div class="future-use"><h4>yohaku.に泊まる</h4><p>芝生や木々の近くで、朝や夕方もゆっくり過ごせる小さな宿を構想しています。旅の途中の人や、国内外のノマドワーカーも滞在できる場所を目指します。</p></div>
+<details class="future-boundary"><summary>区画の概略図を見る</summary><figure class="future-outline"><svg viewBox="0 0 330 430" role="img" aria-labelledby="future-map-title future-map-desc">
 <title id="future-map-title">yohaku.の現在と拡張後の構想</title>
 <desc id="future-map-desc">上の濃い緑が約730平方メートルの現在の計画範囲。下の淡い緑へ園路をつなぎ、ガーデンと小さな宿を検討する。敷地全体は約2,292平方メートル。配置は概念を示す例。</desc>
 <rect width="330" height="430" fill="#f5f4eb"/>
@@ -359,11 +376,8 @@
 <text x="194" y="211" fill="#294333" stroke="#e2ebd9" stroke-width="5" paint-order="stroke" font-size="18">ガーデン拡張</text>
 <text x="174" y="362" fill="#294333" stroke="#e2ebd9" stroke-width="5" paint-order="stroke" font-size="18">小さな宿</text>
 <g fill="#686657" font-size="14"><text x="34" y="109">道路</text><text x="290" y="263">道路</text></g>
-</g></svg><ul class="future-map-legend"><li><i class="key-current"></i>現在の計画範囲</li><li><i class="key-future"></i>追加の検討範囲</li><li><i class="key-path"></i>つなぐ園路のイメージ</li></ul><figcaption>提供地図をもとにした概略図。園路と小さな宿の配置は構想イメージです。</figcaption></figure>
-<div class="future-uses"><dl class="future-areas"><div><dt>現在の計画範囲</dt><dd>約730㎡</dd></div><div><dt>将来の検討範囲</dt><dd>約2,292㎡</dd></div></dl>
-<div class="future-use"><h4>yohaku.を広げる</h4><p>いまの計画範囲から園路を延ばし、散歩道と木陰で過ごせる場所を増やす構想です。</p></div>
-<div class="future-use"><h4>yohaku.に泊まる</h4><p>芝生や木々の近くで、朝や夕方もゆっくり過ごせる小さな宿を構想しています。旅の途中の人や、国内外のノマドワーカーも滞在できる場所を目指します。</p></div></div></div>
-<p class="topic-note">面積は地図上の概算です。拡張範囲や整備時期は構想段階です。</p></section><details class="chapter-details"><summary>想定する来場者・運営体制・初期投資</summary><div class="depth-inner"><section class="topic " id="p07" aria-labelledby="title-p07"><div class="heading"><div class="eyebrow">audience</div><h3 id="title-p07"><em>日常客から、</em>目的地へ。</h3><p class="lead">平日と休日の異なる需要を組み合わせる。観光は第2段階、まず地元の再来訪を作る。</p></div><div class="content"><div class="metricgrid three"><div class="metric"><span>乙房町の人口</span><strong>2,905人</strong><small>2026/1/1 住基・庄内地区まちづくり協議会</small></div><div class="metric"><span>世帯数</span><strong>1,410世帯</strong><small>同日。実来場商圏ではない</small></div><div class="metric"><span>都城市</span><strong>約15.9万人</strong><small>2026/10/1 宮崎県推計人口 159,192人</small></div></div><div class="cards"><div class="card"><span class="eyebrow">WEEKDAY</span><h4>平日 / 仕事と休息</h4><p>散歩客・ノマド・一人客・近隣の大人。Wi-Fi、電源、コーヒー、静けさ。</p></div><div class="card"><span class="eyebrow">WEEKEND</span><h4>休日 / 親子と地域</h4><p>親子・ペット同伴者。自由遊び、休憩、飲食。</p></div><div class="card"><span class="eyebrow">SEASONAL</span><h4>季節 / 体験</h4><p>花・ハーブ、収穫、外部講師、小さなイベント。</p></div></div><div class="note">需要は未検証。徒歩・車5/10/15分商圏、競合（公園・カフェ）、交通量、駐車滞在時間を現地で確認し、許可後の実証運営で注文数を検証。</div><p class="small">人口出典：庄内地区まちづくり協議会「2026年庄内地区世帯数・人口」；宮崎県推計人口 2026/10/1。最新月の町別年齢構成は未取得。</p></div></section>
+</g></svg><ul class="future-map-legend"><li><i class="key-current"></i>初めに計画する区画</li><li><i class="key-future"></i>将来の拡張を検討する区画</li><li><i class="key-path"></i>つなぐ園路のイメージ</li></ul><figcaption>提供地図をもとにした概略図。園路と小さな宿の配置は構想イメージです。</figcaption></figure></details>
+<p class="topic-note">面積は地図上の概算です。カフェ・焚き火の広場・宿の配置や整備時期、宿の棟数は検討中です。</p></div></div></section><details class="chapter-details"><summary>想定する来場者・運営体制・初期投資</summary><div class="depth-inner"><section class="topic " id="p07" aria-labelledby="title-p07"><div class="heading"><div class="eyebrow">audience</div><h3 id="title-p07"><em>日常客から、</em>目的地へ。</h3><p class="lead">平日と休日の異なる需要を組み合わせる。観光は第2段階、まず地元の再来訪を作る。</p></div><div class="content"><div class="metricgrid three"><div class="metric"><span>乙房町の人口</span><strong>2,905人</strong><small>2026/1/1 住基・庄内地区まちづくり協議会</small></div><div class="metric"><span>世帯数</span><strong>1,410世帯</strong><small>同日。実来場商圏ではない</small></div><div class="metric"><span>都城市</span><strong>約15.9万人</strong><small>2026/10/1 宮崎県推計人口 159,192人</small></div></div><div class="cards"><div class="card"><span class="eyebrow">WEEKDAY</span><h4>平日 / 仕事と休息</h4><p>散歩客・ノマド・一人客・近隣の大人。Wi-Fi、電源、コーヒー、静けさ。</p></div><div class="card"><span class="eyebrow">WEEKEND</span><h4>休日 / 親子と地域</h4><p>親子・ペット同伴者。自由遊び、休憩、飲食。</p></div><div class="card"><span class="eyebrow">SEASONAL</span><h4>季節 / 体験</h4><p>花・ハーブ、収穫、外部講師、小さなイベント。</p></div></div><div class="note">需要は未検証。徒歩・車5/10/15分商圏、競合（公園・カフェ）、交通量、駐車滞在時間を現地で確認し、許可後の実証運営で注文数を検証。</div><p class="small">人口出典：庄内地区まちづくり協議会「2026年庄内地区世帯数・人口」；宮崎県推計人口 2026/10/1。最新月の町別年齢構成は未取得。</p></div></section>
 <section class="topic " id="p23" aria-labelledby="title-p23"><div class="heading"><div class="eyebrow">operations</div><h3 id="title-p23"><em>運営する人にも、</em>余白を。</h3><p class="lead">妹さんが将来専念できる事業へ。公園は無料でも、管理と安全に必要な費用は確保する。</p></div><div class="content"><div class="cols "><div><table class=""><thead><tr><th>役割</th><th>責任の整理（案）</th></tr></thead><tbody><tr><td>父（土地所有者）</td><td>土地使用契約・転用関係の同意</td></tr><tr><td>アンバーライト</td><td>事業主体候補・企画・経理・協賛・契約・保険</td></tr><tr><td>妹さん</td><td>カフェ現地運営・商品開発・開閉園・日常点検</td></tr><tr><td>外部事業者</td><td>設備保守、造園、専門点検、繁忙時支援</td></tr><tr><td>地域・利用者</td><td>利用ルール、地域連携、フィードバック</td></tr></tbody></table></div><div><div class="mini-panel"><h4>営業時間（仮）</h4><p>カフェ9–17時、庭9–17時。定休日あり。時間外は門を閉鎖し、トイレも施錠。</p></div><div class="mini-panel"><h4>毎日 / 毎週 / 定期</h4><p>開園前に地面・園路・ベンチ・フェンス・清掃・危険物点検。毎週植栽・排水・備品点検。専門定期点検・保険・事故記録・緊急連絡体制。</p></div><div class="note">法人化が税務上有利とは限らない。使用貸借/賃貸、地代、報酬・雇用、設備所有、許可名義、税・社会保険を税理士・行政書士等と整理。</div></div></div></div></section>
 <section class="topic " id="p24" aria-labelledby="title-p24"><div class="heading"><div class="eyebrow">capex</div><h3 id="title-p24"><em>完成形と初期投資を、</em>分けて考える。</h3><p class="lead">理想形は新築カフェを含むため、当初の100〜300万円規模とは別の投資判断が必要。</p></div><div class="content"><div class="cols capex-cols"><div><table class=""><thead><tr><th>項目</th><th>下限（万円）</th><th>上限（万円）</th></tr></thead><tbody><tr><td>調査・基本/実施設計・申請</td><td>150</td><td>300</td></tr><tr><td>造成・排水・道路接続・駐車</td><td>150</td><td>350</td></tr><tr><td>48㎡建屋本体・断熱・ガラス</td><td>900</td><td>1,500</td></tr><tr><td>厨房・客席・トイレ設備</td><td>250</td><td>450</td></tr><tr><td>給排水・電気・汚水処理</td><td>180</td><td>350</td></tr><tr><td>緑の壁・芝・回遊園路・テラス</td><td>180</td><td>380</td></tr><tr><td>Wi-Fi・照明・ミスト</td><td>40</td><td>100</td></tr><tr><td>サイン・開業準備</td><td>50</td><td>100</td></tr><tr><td>小計</td><td>1,900</td><td>3,530</td></tr><tr><td>予備費（10〜15%）</td><td>190</td><td>530</td></tr><tr><td><b>合計概算</b></td><td><b>2,090</b></td><td><b>4,059</b></td></tr></tbody></table></div><div><div class="metricgrid"><div class="metric"><span>完成形の計画予算</span><strong>2,650万円</strong><small>収支シミュレーションの基準値</small></div><div class="metric"><span>実証型の上限枠</span><strong>200〜450万円</strong><small>許認可後・建屋なしの仮予算</small></div></div><p class="bodycopy">まず現況測量、排水・給排水、接道、建築士の概算、施工3社程度の見積で精査。自己資金・融資・整備協賛は資金調達として扱い、年間収益と二重計上しない。</p><div class="note">すべて本提案の予算仮定であり、市場価格調査・実見積ではない。土地取得費・資金調達費・税・運転資金は含まない。難地盤・受電・浄化槽で増額あり。</div></div></div></div></section></div></details></div></section><section class="chapter chapter-tinted" id="partners" aria-labelledby="title-partners">
 <div class="chapter-inner"><header class="chapter-header"><h2 id="title-partners">協賛・共創</h2><span lang="en">PARTNERSHIPS</span></header>
