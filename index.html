@@ -78,6 +78,12 @@
     .cover-main { padding-block: 16px; }
     .cover .brand { font-size: clamp(62px, 17.5vw, 78px); }
     .toc-disclosure { width: min(100% - 20px, 1180px); margin-bottom: 12px; }
+    .metricgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metricgrid .metric { min-width: 0; overflow-wrap: anywhere; }
+    .metricgrid .metric strong { font-size: clamp(20px, 6vw, 27px); white-space: normal; }
+  }
+  @media (max-width: 420px) {
+    #p24 .metricgrid { grid-template-columns: minmax(0, 1fr); }
   }
 }
 @media print { .toc-disclosure { display: none !important; } }
